@@ -1,0 +1,1964 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kliq Seguros - Demo Funcional</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      .gradient-bg {
+        background: linear-gradient(135deg, #2b8fcc 0%, #633288 100%);
+      }
+      .hover-scale:hover {
+        transform: scale(1.02);
+      }
+      .fade-in {
+        animation: fadeIn 0.5s ease-in;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .pulse-dot {
+        animation: pulse 2s infinite;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.5;
+        }
+      }
+      .loading-dots::after {
+        content: "";
+        animation: dots 2s infinite;
+      }
+      @keyframes dots {
+        0% {
+          content: "";
+        }
+        25% {
+          content: ".";
+        }
+        50% {
+          content: "..";
+        }
+        75% {
+          content: "...";
+        }
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50">
+    <!-- SUSEP Header -->
+    <div
+      class="bg-green-50 border-b border-green-200 p-2 text-center text-sm text-green-800"
+    >
+      <i class="fas fa-shield-alt mr-1"></i>
+      Corretora registrada na SUSEP nº 12345.678901/2024-00 | 100% Compliance
+      LGPD
+    </div>
+
+    <!-- Header -->
+    <header class="bg-white shadow-lg sticky top-0 z-50">
+      <nav class="container mx-auto px-6 py-4">
+        <div class="flex flex-col md:flex-row justify-between items-center">
+          <div class="flex items-center space-x-3">
+            <div
+              class="bg-gradient-to-r from-blue-500 to-purple-600 p-2 rounded-lg"
+            >
+              <i class="fas fa-shield-alt text-white text-xl"></i>
+            </div>
+            <div>
+              <span class="text-2xl font-bold text-gray-800">Kliq Seguros</span>
+              <div class="text-xs text-gray-600">
+                Marketplace Inteligente de Seguros
+              </div>
+            </div>
+          </div>
+          <div class="flex flex-col md:flex-row space-x-8">
+            <button
+              onclick="showSection('consumer')"
+              id="consumer-btn"
+              class="nav-btn text-blue-600 border-b-2 border-blue-600 font-medium py-2"
+            >
+              Para Você
+            </button>
+            <button
+              onclick="showSection('business')"
+              id="business-btn"
+              class="nav-btn text-gray-700 hover:text-blue-600 font-medium py-2"
+            >
+              Empresas
+            </button>
+            <button
+              onclick="showSection('analytics')"
+              id="analytics-btn"
+              class="nav-btn text-gray-700 hover:text-blue-600 font-medium py-2"
+            >
+              Analytics
+            </button>
+            <button
+              onclick="showEducationSection()"
+              class="nav-btn text-gray-700 hover:text-blue-600 font-medium py-2"
+            >
+              Educação
+            </button>
+          </div>
+          <div class="flex items-center space-x-4">
+            <div class="flex items-center space-x-2">
+              <div class="w-2 h-2 bg-green-500 rounded-full pulse-dot"></div>
+              <span class="text-sm text-gray-600">Sistema Online</span>
+            </div>
+            <button
+              class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition"
+            >
+              Login
+            </button>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Consumer Section -->
+    <div id="consumer-section">
+      <!-- Hero -->
+      <section class="gradient-bg text-white py-20">
+        <div class="container mx-auto px-6">
+          <div class="flex flex-col lg:flex-row items-center">
+            <div class="lg:w-1/2 mb-12 lg:mb-0">
+              <h1 class="text-5xl font-bold mb-6 leading-tight">
+                Seguros <span class="text-yellow-300">Inteligentes</span> com IA
+              </h1>
+              <p class="text-xl mb-8">
+                Compare seguros de múltiplas seguradoras em tempo real. Nossa IA
+                encontra o melhor seguro para seu perfil.
+              </p>
+              <div class="space-y-4">
+                <div class="flex items-center text-lg">
+                  <i class="fas fa-check text-green-300 mr-3"></i>
+                  <span>94,7% de precisão na recomendação</span>
+                </div>
+                <div class="flex items-center text-lg">
+                  <i class="fas fa-check text-green-300 mr-3"></i>
+                  <span>18% economia média no prêmio</span>
+                </div>
+                <div class="flex items-center text-lg">
+                  <i class="fas fa-check text-green-300 mr-3"></i>
+                  <span>Contratação em menos de 10 minutos</span>
+                </div>
+              </div>
+              <button
+                onclick="startDemo()"
+                class="mt-8 bg-yellow-400 text-gray-900 px-8 py-4 rounded-lg font-bold text-lg hover:bg-yellow-300 transition hover-scale"
+              >
+                <i class="fas fa-play mr-2"></i>
+                Iniciar Demo
+              </button>
+            </div>
+            <div class="lg:w-1/2">
+              <div
+                class="bg-white bg-opacity-10 p-8 rounded-2xl backdrop-blur-sm"
+              >
+                <div class="text-center">
+                  <i class="fas fa-brain text-6xl text-yellow-300 mb-4"></i>
+                  <h3 class="text-2xl font-bold mb-4">IA + Marketplace</h3>
+                  <p class="text-gray-200">
+                    Primeira plataforma que combina inteligência artificial com
+                    marketplace de seguradoras
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Demo Simulator -->
+      <section id="demo-simulator" class="py-16 bg-white" style="display: none">
+        <div class="container mx-auto px-6">
+          <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-12">
+              <h2 class="text-4xl font-bold text-gray-800 mb-4">
+                Simulador com IA
+              </h2>
+              <p class="text-xl text-gray-600">
+                Veja como nossa inteligência artificial funciona
+              </p>
+            </div>
+
+            <div class="bg-gray-50 rounded-2xl shadow-xl p-8">
+              <!-- Progress -->
+              <div class="mb-8">
+                <div class="flex justify-between text-sm text-gray-600 mb-2">
+                  <span>Progresso da Análise IA</span>
+                  <span id="progress-text">Aguardando dados...</span>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-3">
+                  <div
+                    id="progress-bar"
+                    class="bg-gradient-to-r from-blue-500 to-purple-600 h-3 rounded-full transition-all duration-1000"
+                    style="width: 0%"
+                  ></div>
+                </div>
+              </div>
+
+              <!-- Form -->
+              <div id="demo-form">
+                <h3 class="text-2xl font-bold mb-6">Conte-nos sobre você</h3>
+                <div class="grid md:grid-cols-2 gap-6">
+                  <div>
+                    <label class="block text-gray-700 font-medium mb-2"
+                      >Nome</label
+                    >
+                    <input
+                      type="text"
+                      id="name"
+                      class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+                      placeholder="Seu nome"
+                      value="João Silva"
+                    />
+                  </div>
+                  <div>
+                    <label class="block text-gray-700 font-medium mb-2"
+                      >Idade</label
+                    >
+                    <select
+                      id="age"
+                      class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+                    >
+                      <option value="20">18-22 anos</option>
+                      <option value="25">23-27 anos</option>
+                      <option value="30">28-32 anos</option>
+                      <option value="35">33-37 anos</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-gray-700 font-medium mb-2"
+                      >Situação Profissional</label
+                    >
+                    <select
+                      id="profession"
+                      class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+                    >
+                      <option value="estudante">Universitário</option>
+                      <option value="trainee">Trainee/Estagiário</option>
+                      <option value="junior">Profissional Júnior</option>
+                      <option value="pleno">Profissional Pleno</option>
+                      <option value="freelancer">Freelancer/Autônomo</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-gray-700 font-medium mb-2"
+                      >Renda Mensal</label
+                    >
+                    <select
+                      id="income"
+                      class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+                    >
+                      <option value="1500">Até R$ 2.000</option>
+                      <option value="3500">R$ 2.000 - R$ 5.000</option>
+                      <option value="7000">R$ 5.000 - R$ 8.000</option>
+                      <option value="12000">Acima de R$ 8.000</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-gray-700 font-medium mb-2"
+                      >Situação de Vida</label
+                    >
+                    <select
+                      id="life-situation"
+                      class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+                    >
+                      <option value="solteiro">
+                        Solteiro(a) - Morando sozinho
+                      </option>
+                      <option value="familia">Solteiro(a) - Com família</option>
+                      <option value="relacionamento">Em relacionamento</option>
+                      <option value="casado">Casado/União estável</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-gray-700 font-medium mb-2"
+                      >Tem Pet?</label
+                    >
+                    <select
+                      id="has-pet"
+                      class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+                    >
+                      <option value="nao">Não</option>
+                      <option value="cachorro">Sim - Cachorro</option>
+                      <option value="gato">Sim - Gato</option>
+                      <option value="ambos">Sim - Cachorro e Gato</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-gray-700 font-medium mb-2"
+                      >Frequência de Viagens</label
+                    >
+                    <select
+                      id="travel-frequency"
+                      class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+                    >
+                      <option value="nunca">Raramente viajo</option>
+                      <option value="anual">1-2 vezes por ano</option>
+                      <option value="trimestral">Trimestralmente</option>
+                      <option value="mensal">Mensalmente</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-gray-700 font-medium mb-2"
+                      >Dispositivos que Usa</label
+                    >
+                    <select
+                      id="devices"
+                      class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+                    >
+                      <option value="basico">Celular básico</option>
+                      <option value="smartphone">
+                        Smartphone (até R$ 2.000)
+                      </option>
+                      <option value="premium">
+                        Smartphone premium (R$ 2.000+)
+                      </option>
+                      <option value="multiplos">
+                        Múltiplos dispositivos caros
+                      </option>
+                    </select>
+                  </div>
+                </div>
+
+                <div
+                  class="mt-6 p-4 bg-blue-50 border-l-4 border-blue-500 rounded-lg"
+                >
+                  <h4 class="text-blue-800 font-medium mb-2">
+                    <i class="fas fa-lightbulb mr-2"></i>Nossa IA vai analisar
+                    seu perfil
+                  </h4>
+                  <p class="text-blue-700 text-sm">
+                    Com base nas suas informações, vamos identificar quais
+                    seguros fazem mais sentido para seu momento de vida e
+                    sugerir uma jornada personalizada de proteção.
+                  </p>
+                </div>
+
+                <button
+                  onclick="processWithAI()"
+                  class="mt-8 bg-gradient-to-r from-purple-600 to-blue-600 text-white px-8 py-4 rounded-lg font-bold text-lg hover:from-purple-700 hover:to-blue-700 transition w-full"
+                >
+                  <i class="fas fa-robot mr-2"></i>
+                  <span id="ai-btn-text">Processar com IA</span>
+                </button>
+              </div>
+
+              <!-- AI Analysis -->
+              <div id="ai-analysis" class="mt-8" style="display: none">
+                <div
+                  class="bg-blue-50 border-l-4 border-blue-500 p-6 rounded-lg mb-6"
+                >
+                  <h4 class="text-lg font-bold text-blue-800 mb-2">
+                    <i class="fas fa-brain mr-2"></i>Análise da IA
+                  </h4>
+                  <div id="ai-insights" class="text-blue-700 space-y-2">
+                    <!-- AI insights will be populated here -->
+                  </div>
+                </div>
+              </div>
+
+              <!-- Results -->
+              <div id="demo-results" class="mt-8" style="display: none">
+                <h4 class="text-2xl font-bold text-gray-800 mb-6">
+                  Cotações Encontradas
+                </h4>
+                <div id="quotes-container" class="space-y-4">
+                  <!-- Quotes will be populated here -->
+                </div>
+              </div>
+
+              <!-- Data Sharing Section - Mostrado após análise da IA -->
+              <div id="data-sharing-section" class="mt-8" style="display: none">
+                <div
+                  class="p-6 bg-gradient-to-r from-purple-50 to-indigo-50 border-2 border-purple-200 rounded-lg"
+                >
+                  <h4 class="text-purple-800 font-bold mb-3 flex items-center">
+                    <i class="fas fa-user-shield mr-2"></i>
+                    Quer acompanhamento personalizado da sua jornada de seguros?
+                  </h4>
+                  <p class="text-purple-700 text-sm mb-4">
+                    Para oferecer recomendações ainda mais precisas no futuro e
+                    acompanhar sua evolução de vida, podemos integrar com seus
+                    dados do Google. Isso nos permite sugerir novos seguros no
+                    momento certo:
+                  </p>
+                  <div class="grid md:grid-cols-2 gap-4 mb-4">
+                    <div
+                      class="bg-white p-3 rounded-lg border border-purple-200"
+                    >
+                      <h5 class="font-medium text-purple-800 mb-1">
+                        📧 Gmail (opcional)
+                      </h5>
+                      <p class="text-xs text-purple-600">
+                        Identificar mudanças na vida (casamento, filhos,
+                        mudança)
+                      </p>
+                    </div>
+                    <div
+                      class="bg-white p-3 rounded-lg border border-purple-200"
+                    >
+                      <h5 class="font-medium text-purple-800 mb-1">
+                        📅 Calendar (opcional)
+                      </h5>
+                      <p class="text-xs text-purple-600">
+                        Detectar eventos importantes (viagens, consultas vet)
+                      </p>
+                    </div>
+                    <div
+                      class="bg-white p-3 rounded-lg border border-purple-200"
+                    >
+                      <h5 class="font-medium text-purple-800 mb-1">
+                        📍 Maps (opcional)
+                      </h5>
+                      <p class="text-xs text-purple-600">
+                        Sugerir seguros baseados em locais frequentados
+                      </p>
+                    </div>
+                    <div
+                      class="bg-white p-3 rounded-lg border border-purple-200"
+                    >
+                      <h5 class="font-medium text-purple-800 mb-1">
+                        🛒 Shopping (opcional)
+                      </h5>
+                      <p class="text-xs text-purple-600">
+                        Identificar compras relevantes (celular, pet supplies)
+                      </p>
+                    </div>
+                  </div>
+                  <div class="space-y-3">
+                    <label class="flex items-start cursor-pointer">
+                      <input
+                        type="checkbox"
+                        id="consent-google"
+                        class="mt-1 mr-3"
+                        onchange="updateConsentStatus()"
+                      />
+                      <div class="text-sm">
+                        <div class="font-medium text-purple-800">
+                          Acompanhamento Inteligente (Recomendado)
+                        </div>
+                        <div class="text-purple-600">
+                          Para ofertas personalizadas e sugestões no momento
+                          certo
+                        </div>
+                      </div>
+                    </label>
+                    <label class="flex items-start cursor-pointer">
+                      <input
+                        type="checkbox"
+                        id="consent-marketing"
+                        class="mt-1 mr-3"
+                        onchange="updateConsentStatus()"
+                      />
+                      <div class="text-sm">
+                        <div class="font-medium text-gray-800">
+                          Dicas e educação sobre seguros
+                        </div>
+                        <div class="text-gray-600">
+                          Receber conteúdos educacionais personalizados
+                        </div>
+                      </div>
+                    </label>
+                  </div>
+                  <div
+                    class="mt-4 p-3 bg-green-50 border-l-4 border-green-500 rounded"
+                  >
+                    <div class="flex items-center text-green-800 text-xs">
+                      <i class="fas fa-lock mr-2"></i>
+                      <span class="font-medium">100% seguro:</span>
+                      <span class="ml-1"
+                        >Dados criptografados, você pode revogar a qualquer
+                        momento, conforme LGPD</span
+                      >
+                    </div>
+                  </div>
+                  <div class="flex space-x-4 mt-4">
+                    <button
+                      onclick="acceptDataSharing()"
+                      class="bg-purple-600 text-white px-6 py-2 rounded-lg hover:bg-purple-700 transition"
+                    >
+                      Aceitar e Continuar
+                    </button>
+                    <button
+                      onclick="skipDataSharing()"
+                      class="bg-gray-300 text-gray-700 px-6 py-2 rounded-lg hover:bg-gray-400 transition"
+                    >
+                      Pular (Não compartilhar)
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features -->
+      <section class="py-16 bg-gray-50">
+        <div class="container mx-auto px-6">
+          <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold text-gray-800 mb-4">
+              Seguros que Crescem com Você
+            </h2>
+            <p class="text-xl text-gray-600">
+              Acompanhamos sua jornada de vida e sugerimos proteções no momento
+              certo
+            </p>
+          </div>
+          <div class="grid md:grid-cols-3 gap-8">
+            <div
+              class="text-center p-8 bg-white rounded-2xl shadow-lg hover-scale"
+            >
+              <div
+                class="bg-purple-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6"
+              >
+                <i class="fas fa-user-graduate text-purple-600 text-2xl"></i>
+              </div>
+              <h3 class="text-xl font-bold mb-4">
+                1. Análise de Compatibilidade
+              </h3>
+              <p class="text-gray-600">
+                IA analisa seu momento de vida: idade, profissão, renda e estilo
+                de vida para recomendar seguros adequados
+              </p>
+              <div class="mt-4 text-sm text-purple-600 font-medium">
+                • Estudante → Celular + Pet<br />
+                • Jovem profissional → + Viagem<br />
+                • Estabelecido → + Vida + Residencial
+              </div>
+            </div>
+            <div
+              class="text-center p-8 bg-white rounded-2xl shadow-lg hover-scale"
+            >
+              <div
+                class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6"
+              >
+                <i class="fas fa-chart-line text-blue-600 text-2xl"></i>
+              </div>
+              <h3 class="text-xl font-bold mb-4">2. Jornada Personalizada</h3>
+              <p class="text-gray-600">
+                Acompanhamos sua evolução e sugerimos novos seguros conforme sua
+                vida muda
+              </p>
+              <div class="mt-4 text-sm text-blue-600 font-medium">
+                • Mudou de emprego → Ajustar cobertura<br />
+                • Adotou pet → Oferecer seguro pet<br />
+                • Casou → Expandir proteção familiar
+              </div>
+            </div>
+            <div
+              class="text-center p-8 bg-white rounded-2xl shadow-lg hover-scale"
+            >
+              <div
+                class="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6"
+              >
+                <i class="fas fa-heart text-green-600 text-2xl"></i>
+              </div>
+              <h3 class="text-xl font-bold mb-4">3. Fidelização Inteligente</h3>
+              <p class="text-gray-600">
+                Quanto mais tempo conosco, melhores condições e descontos
+                exclusivos você recebe
+              </p>
+              <div class="mt-4 text-sm text-green-600 font-medium">
+                • 6 meses → 5% desconto<br />
+                • 1 ano → 10% desconto<br />
+                • 2+ anos → Condições VIP
+              </div>
+            </div>
+          </div>
+
+          <!-- Youth-focused insurance types -->
+          <div class="mt-16">
+            <h3 class="text-3xl font-bold text-center text-gray-800 mb-12">
+              Seguros Pensados para Jovens
+            </h3>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+              <div
+                class="bg-gradient-to-br from-blue-500 to-blue-600 text-white p-6 rounded-2xl hover-scale"
+              >
+                <i class="fas fa-mobile-alt text-3xl mb-4"></i>
+                <h3 class="text-lg font-bold mb-2">Seguro Celular</h3>
+                <p class="text-blue-100 mb-2 text-sm">
+                  Proteção contra roubo, furto e danos
+                </p>
+                <div class="text-xs text-blue-200">A partir de R$ 15/mês</div>
+              </div>
+              <div
+                class="bg-gradient-to-br from-purple-500 to-purple-600 text-white p-6 rounded-2xl hover-scale"
+              >
+                <i class="fas fa-paw text-3xl mb-4"></i>
+                <h3 class="text-lg font-bold mb-2">Seguro Pet</h3>
+                <p class="text-purple-100 mb-2 text-sm">
+                  Veterinário, medicamentos e cirurgias
+                </p>
+                <div class="text-xs text-purple-200">A partir de R$ 35/mês</div>
+              </div>
+              <div
+                class="bg-gradient-to-br from-green-500 to-green-600 text-white p-6 rounded-2xl hover-scale"
+              >
+                <i class="fas fa-plane text-3xl mb-4"></i>
+                <h3 class="text-lg font-bold mb-2">Seguro Viagem</h3>
+                <p class="text-green-100 mb-2 text-sm">
+                  Nacional e internacional
+                </p>
+                <div class="text-xs text-green-200">
+                  A partir de R$ 12/viagem
+                </div>
+              </div>
+              <div
+                class="bg-gradient-to-br from-red-500 to-pink-600 text-white p-6 rounded-2xl hover-scale"
+              >
+                <i class="fas fa-heart text-3xl mb-4"></i>
+                <h3 class="text-lg font-bold mb-2">Vida Jovem</h3>
+                <p class="text-pink-100 mb-2 text-sm">Sem exames médicos</p>
+                <div class="text-xs text-pink-200">A partir de R$ 25/mês</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Education Section -->
+    <section
+      id="education-section"
+      class="py-16 bg-white"
+      style="display: none"
+    >
+      <div class="container mx-auto px-6">
+        <div class="text-center mb-16">
+          <h2 class="text-4xl font-bold text-gray-800 mb-4">
+            Educação Financeira
+          </h2>
+          <p class="text-xl text-gray-600">
+            Aprenda sobre seguros e tome decisões mais inteligentes
+          </p>
+        </div>
+
+        <!-- Learning Path for Young Adults -->
+        <div class="mb-12">
+          <h3 class="text-2xl font-bold text-gray-800 mb-8 text-center">
+            Trilha de Aprendizado para Jovens
+          </h3>
+          <div class="grid md:grid-cols-4 gap-6">
+            <div
+              class="bg-gradient-to-br from-blue-500 to-blue-600 text-white p-6 rounded-xl cursor-pointer hover-scale"
+              onclick="showEducationContent('basicos')"
+            >
+              <div class="text-center">
+                <i class="fas fa-graduation-cap text-3xl mb-4"></i>
+                <h4 class="text-lg font-bold mb-2">Básicos de Seguros</h4>
+                <p class="text-blue-100 text-sm">Para quem está começando</p>
+                <div class="mt-3 bg-blue-400 px-3 py-1 rounded-full text-xs">
+                  5 min de leitura
+                </div>
+              </div>
+            </div>
+            <div
+              class="bg-gradient-to-br from-green-500 to-green-600 text-white p-6 rounded-xl cursor-pointer hover-scale"
+              onclick="showEducationContent('jovem')"
+            >
+              <div class="text-center">
+                <i class="fas fa-user-friends text-3xl mb-4"></i>
+                <h4 class="text-lg font-bold mb-2">Seguros para Jovens</h4>
+                <p class="text-green-100 text-sm">
+                  O que priorizar na sua idade
+                </p>
+                <div class="mt-3 bg-green-400 px-3 py-1 rounded-full text-xs">
+                  7 min de leitura
+                </div>
+              </div>
+            </div>
+            <div
+              class="bg-gradient-to-br from-purple-500 to-purple-600 text-white p-6 rounded-xl cursor-pointer hover-scale"
+              onclick="showEducationContent('planejamento')"
+            >
+              <div class="text-center">
+                <i class="fas fa-chart-line text-3xl mb-4"></i>
+                <h4 class="text-lg font-bold mb-2">Planejamento</h4>
+                <p class="text-purple-100 text-sm">
+                  Como planejar sua proteção
+                </p>
+                <div class="mt-3 bg-purple-400 px-3 py-1 rounded-full text-xs">
+                  10 min de leitura
+                </div>
+              </div>
+            </div>
+            <div
+              class="bg-gradient-to-br from-orange-500 to-orange-600 text-white p-6 rounded-xl cursor-pointer hover-scale"
+              onclick="showEducationContent('avancado')"
+            >
+              <div class="text-center">
+                <i class="fas fa-brain text-3xl mb-4"></i>
+                <h4 class="text-lg font-bold mb-2">Conceitos Avançados</h4>
+                <p class="text-orange-100 text-sm">Estratégias sofisticadas</p>
+                <div class="mt-3 bg-orange-400 px-3 py-1 rounded-full text-xs">
+                  15 min de leitura
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Education Content -->
+        <div
+          id="education-content"
+          class="bg-gray-50 rounded-2xl p-8"
+          style="display: none"
+        >
+          <div id="education-text">
+            <!-- Content will be populated by JavaScript -->
+          </div>
+          <button
+            onclick="closeEducationContent()"
+            class="mt-6 bg-gray-600 text-white px-6 py-2 rounded-lg hover:bg-gray-700 transition"
+          >
+            Fechar
+          </button>
+        </div>
+
+        <!-- Interactive Tools -->
+        <div class="grid md:grid-cols-2 gap-8 mb-12">
+          <div class="bg-white border-2 border-blue-200 rounded-xl p-6">
+            <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+              <i class="fas fa-calculator text-blue-600 mr-3"></i>
+              Calculadora de Necessidade
+            </h3>
+            <p class="text-gray-600 mb-4">
+              Descubra quanto de seguro de vida você realmente precisa
+            </p>
+            <div class="space-y-4">
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1"
+                  >Renda anual</label
+                >
+                <input
+                  type="number"
+                  id="calc-income"
+                  placeholder="Ex: 60000"
+                  class="w-full p-3 border border-gray-300 rounded-lg"
+                />
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1"
+                  >Anos de proteção desejados</label
+                >
+                <select
+                  id="calc-years"
+                  class="w-full p-3 border border-gray-300 rounded-lg"
+                >
+                  <option value="5">5 anos</option>
+                  <option value="10">10 anos</option>
+                  <option value="15">15 anos</option>
+                  <option value="20">20 anos</option>
+                </select>
+              </div>
+              <button
+                onclick="calculateNeeds()"
+                class="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition"
+              >
+                Calcular
+              </button>
+              <div
+                id="calculation-result"
+                class="hidden mt-4 p-4 bg-blue-50 rounded-lg"
+              >
+                <div class="text-blue-800 font-medium" id="result-text"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white border-2 border-green-200 rounded-xl p-6">
+            <h3 class="text-xl font-bold text-gray-800 mb-4 flex items-center">
+              <i class="fas fa-piggy-bank text-green-600 mr-3"></i>
+              Simulador de Economia
+            </h3>
+            <p class="text-gray-600 mb-4">
+              Veja quanto você economiza comparando na Kliq
+            </p>
+            <div class="space-y-4">
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1"
+                  >Tipo de seguro</label
+                >
+                <select
+                  id="econ-type"
+                  class="w-full p-3 border border-gray-300 rounded-lg"
+                >
+                  <option value="auto">Seguro Auto</option>
+                  <option value="vida">Seguro de Vida</option>
+                  <option value="celular">Seguro Celular</option>
+                  <option value="pet">Seguro Pet</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1"
+                  >Valor que você paga hoje (mensal)</label
+                >
+                <input
+                  type="number"
+                  id="econ-current"
+                  placeholder="Ex: 150"
+                  class="w-full p-3 border border-gray-300 rounded-lg"
+                />
+              </div>
+              <button
+                onclick="calculateSavings()"
+                class="w-full bg-green-600 text-white py-3 rounded-lg hover:bg-green-700 transition"
+              >
+                Calcular Economia
+              </button>
+              <div
+                id="savings-result"
+                class="hidden mt-4 p-4 bg-green-50 rounded-lg"
+              >
+                <div class="text-green-800 font-medium" id="savings-text"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ Young Adults -->
+        <div
+          class="bg-gradient-to-r from-purple-50 to-indigo-50 rounded-xl p-8"
+        >
+          <h3 class="text-2xl font-bold text-gray-800 mb-8 text-center">
+            Perguntas Frequentes - Jovens
+          </h3>
+          <div class="space-y-4">
+            <div
+              class="bg-white rounded-lg p-6 cursor-pointer"
+              onclick="toggleFAQ('faq1')"
+            >
+              <div class="flex justify-between items-center">
+                <h4 class="text-lg font-medium text-gray-800">
+                  Sou jovem, realmente preciso de seguro?
+                </h4>
+                <i class="fas fa-chevron-down text-gray-500" id="faq1-icon"></i>
+              </div>
+              <div id="faq1-content" class="hidden mt-4 text-gray-600">
+                <p>
+                  Sim! Jovens se beneficiam especialmente de seguros porque:
+                </p>
+                <ul class="list-disc list-inside mt-2 space-y-1">
+                  <li>Preços mais baixos devido à idade</li>
+                  <li>
+                    Proteção de ativos importantes (celular, equipamentos)
+                  </li>
+                  <li>Início da construção de histórico de seguros</li>
+                  <li>Proteção financeira em emergências</li>
+                </ul>
+              </div>
+            </div>
+
+            <div
+              class="bg-white rounded-lg p-6 cursor-pointer"
+              onclick="toggleFAQ('faq2')"
+            >
+              <div class="flex justify-between items-center">
+                <h4 class="text-lg font-medium text-gray-800">
+                  Qual seguro devo contratar primeiro?
+                </h4>
+                <i class="fas fa-chevron-down text-gray-500" id="faq2-icon"></i>
+              </div>
+              <div id="faq2-content" class="hidden mt-4 text-gray-600">
+                <p>A ordem recomendada para jovens:</p>
+                <ol class="list-decimal list-inside mt-2 space-y-1">
+                  <li>
+                    <strong>Seguro Celular</strong> - Proteção do bem mais usado
+                  </li>
+                  <li>
+                    <strong>Seguro de Vida básico</strong> - Baixo custo, alta
+                    proteção
+                  </li>
+                  <li>
+                    <strong>Seguro Pet</strong> - Se tiver animal de estimação
+                  </li>
+                  <li>
+                    <strong>Seguro Viagem</strong> - Se viajar com frequência
+                  </li>
+                </ol>
+              </div>
+            </div>
+
+            <div
+              class="bg-white rounded-lg p-6 cursor-pointer"
+              onclick="toggleFAQ('faq3')"
+            >
+              <div class="flex justify-between items-center">
+                <h4 class="text-lg font-medium text-gray-800">
+                  Como a Kliq me acompanha ao longo do tempo?
+                </h4>
+                <i class="fas fa-chevron-down text-gray-500" id="faq3-icon"></i>
+              </div>
+              <div id="faq3-content" class="hidden mt-4 text-gray-600">
+                <p>
+                  Nossa IA monitora marcos da sua vida e sugere novos seguros:
+                </p>
+                <ul class="list-disc list-inside mt-2 space-y-1">
+                  <li>Mudança de emprego → Ajustar cobertura de vida</li>
+                  <li>Relacionamento sério → Adicionar proteção familiar</li>
+                  <li>Compra de carro → Oferecer seguro auto</li>
+                  <li>Mudança para casa própria → Seguro residencial</li>
+                  <li>Aumento de renda → Upgrades de cobertura</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Business Section -->
+    <div id="business-section" style="display: none">
+      <section
+        class="bg-gradient-to-r from-indigo-600 to-purple-600 text-white py-20"
+      >
+        <div class="container mx-auto px-6 text-center">
+          <h1 class="text-5xl font-bold mb-6">Portal B2B</h1>
+          <p class="text-xl mb-8">
+            APIs e soluções white-label para corretores e empresas
+          </p>
+          <div class="grid md:grid-cols-3 gap-8 mt-12">
+            <div class="bg-white bg-opacity-10 p-6 rounded-xl backdrop-blur-sm">
+              <i class="fas fa-code text-4xl mb-4"></i>
+              <h3 class="text-xl font-bold mb-2">APIs Robustas</h3>
+              <p>847K requests/mês com 127ms de latência</p>
+            </div>
+            <div class="bg-white bg-opacity-10 p-6 rounded-xl backdrop-blur-sm">
+              <i class="fas fa-chart-bar text-4xl mb-4"></i>
+              <h3 class="text-xl font-bold mb-2">Analytics</h3>
+              <p>Dashboard com métricas de conversão e ROI</p>
+            </div>
+            <div class="bg-white bg-opacity-10 p-6 rounded-xl backdrop-blur-sm">
+              <i class="fas fa-shield-check text-4xl mb-4"></i>
+              <h3 class="text-xl font-bold mb-2">Compliance</h3>
+              <p>100% adequado às normas SUSEP</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Analytics Section -->
+    <div id="analytics-section" style="display: none">
+      <section class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+          <div class="text-center mb-12">
+            <h1 class="text-4xl font-bold text-gray-800 mb-4">
+              Analytics & Métricas
+            </h1>
+            <p class="text-xl text-gray-600">
+              Performance em tempo real da plataforma
+            </p>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-8 mb-12">
+            <div class="bg-white p-6 rounded-xl shadow-lg">
+              <h3 class="text-xl font-bold text-gray-800 mb-4">
+                Conversão por Canal
+              </h3>
+              <canvas id="conversionChart" width="400" height="200"></canvas>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-lg">
+              <h3 class="text-xl font-bold text-gray-800 mb-4">
+                Performance IA por Produto
+              </h3>
+              <canvas id="aiChart" width="400" height="200"></canvas>
+            </div>
+          </div>
+
+          <div class="grid md:grid-cols-4 gap-6">
+            <div
+              class="text-center p-6 bg-gradient-to-r from-blue-500 to-blue-600 text-white rounded-xl"
+            >
+              <i class="fas fa-users text-3xl mb-2"></i>
+              <h3 class="text-2xl font-bold" id="active-users">1,247</h3>
+              <p>Usuários Ativos</p>
+            </div>
+            <div
+              class="text-center p-6 bg-gradient-to-r from-green-500 to-green-600 text-white rounded-xl"
+            >
+              <i class="fas fa-percentage text-3xl mb-2"></i>
+              <h3 class="text-2xl font-bold">34.7%</h3>
+              <p>Taxa Conversão</p>
+            </div>
+            <div
+              class="text-center p-6 bg-gradient-to-r from-purple-500 to-purple-600 text-white rounded-xl"
+            >
+              <i class="fas fa-dollar-sign text-3xl mb-2"></i>
+              <h3 class="text-2xl font-bold">R$ 127</h3>
+              <p>CAC Médio</p>
+            </div>
+            <div
+              class="text-center p-6 bg-gradient-to-r from-orange-500 to-orange-600 text-white rounded-xl"
+            >
+              <i class="fas fa-chart-line text-3xl mb-2"></i>
+              <h3 class="text-2xl font-bold">26.8x</h3>
+              <p>LTV/CAC</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Notification Container -->
+    <div id="notifications" class="fixed top-20 right-4 z-50 space-y-2"></div>
+
+    <script>
+      // Global state
+      let currentSection = "consumer"
+      let demoRunning = false
+
+      // Section switching
+      function showSection(section) {
+        // Hide all sections
+        document.querySelectorAll('[id$="-section"]').forEach((el) => {
+          el.style.display = "none"
+        })
+
+        // Show selected section
+        document.getElementById(section + "-section").style.display = "block"
+
+        // Update nav buttons
+        document.querySelectorAll(".nav-btn").forEach((btn) => {
+          btn.className =
+            "nav-btn text-gray-700 hover:text-blue-600 font-medium py-2"
+        })
+        document.getElementById(section + "-btn").className =
+          "nav-btn text-blue-600 border-b-2 border-blue-600 font-medium py-2"
+
+        currentSection = section
+
+        showNotification(
+          `Seção ${
+            section === "consumer"
+              ? "Consumidor"
+              : section === "business"
+              ? "Empresas"
+              : "Analytics"
+          } ativa`,
+          "info"
+        )
+      }
+
+      function showEducationSection() {
+        // Hide all sections
+        document.querySelectorAll('[id$="-section"]').forEach((el) => {
+          el.style.display = "none"
+        })
+
+        // Show education section
+        document.getElementById("education-section").style.display = "block"
+
+        // Update nav buttons
+        document.querySelectorAll(".nav-btn").forEach((btn) => {
+          btn.className =
+            "nav-btn text-gray-700 hover:text-blue-600 font-medium py-2"
+        })
+
+        showNotification("Seção Educação Financeira ativa", "info")
+      }
+
+      function showEducationContent(type) {
+        const contents = {
+          basicos: {
+            title: "Básicos de Seguros",
+            content: `
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4">Básicos de Seguros para Iniciantes</h3>
+                        <div class="prose max-w-none text-gray-700 space-y-4">
+                            <h4 class="text-lg font-semibold">O que é um seguro?</h4>
+                            <p>Um seguro é um contrato onde você paga um valor (prêmio) para se proteger de riscos futuros. É como ter um "plano B" financeiro para imprevistos.</p>
+                            
+                            <h4 class="text-lg font-semibold">Principais tipos para jovens:</h4>
+                            <ul class="list-disc list-inside space-y-2">
+                                <li><strong>Seguro de Vida:</strong> Protege sua família em caso de morte ou invalidez</li>
+                                <li><strong>Seguro Celular:</strong> Cobre roubo, furto e danos ao aparelho</li>
+                                <li><strong>Seguro Pet:</strong> Custeia tratamentos veterinários</li>
+                                <li><strong>Seguro Viagem:</strong> Assistência médica e outros imprevistos em viagens</li>
+                            </ul>
+                            
+                            <h4 class="text-lg font-semibold">Conceitos importantes:</h4>
+                            <ul class="list-disc list-inside space-y-2">
+                                <li><strong>Prêmio:</strong> O valor que você paga pelo seguro</li>
+                                <li><strong>Cobertura:</strong> O que o seguro protege</li>
+                                <li><strong>Sinistro:</strong> Quando você precisa usar o seguro</li>
+                                <li><strong>Franquia:</strong> Valor que você paga do próprio bolso</li>
+                            </ul>
+                        </div>
+                    `,
+          },
+          jovem: {
+            title: "Seguros para Jovens",
+            content: `
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4">Seguros Ideais para sua Idade</h3>
+                        <div class="prose max-w-none text-gray-700 space-y-4">
+                            <h4 class="text-lg font-semibold">Por que jovens precisam de seguro?</h4>
+                            <p>Você pode pensar "sou jovem, nada vai acontecer comigo", mas a realidade é que imprevistos podem acontecer em qualquer idade. Além disso, jovens têm vantagens específicas:</p>
+                            
+                            <ul class="list-disc list-inside space-y-2 mb-6">
+                                <li>Preços mais baixos devido à menor probabilidade de sinistros</li>
+                                <li>Oportunidade de construir histórico de seguros</li>
+                                <li>Proteção de bens importantes (celular, equipamentos de trabalho)</li>
+                                <li>Tranquilidade para família em caso de emergências</li>
+                            </ul>
+                            
+                            <h4 class="text-lg font-semibold">Prioridades por faixa etária:</h4>
+                            
+                            <div class="bg-blue-50 p-4 rounded-lg mb-4">
+                                <h5 class="font-semibold text-blue-800">18-22 anos (Universitário)</h5>
+                                <p class="text-blue-700">1. Seguro Celular, 2. Seguro Pet (se tiver), 3. Seguro Viagem</p>
+                            </div>
+                            
+                            <div class="bg-green-50 p-4 rounded-lg mb-4">
+                                <h5 class="font-semibold text-green-800">23-27 anos (Início da carreira)</h5>
+                                <p class="text-green-700">1. Seguro de Vida básico, 2. Seguro Celular, 3. Seguro Pet, 4. Seguro Viagem</p>
+                            </div>
+                            
+                            <div class="bg-purple-50 p-4 rounded-lg mb-4">
+                                <h5 class="font-semibold text-purple-800">28-32 anos (Estabilização)</h5>
+                                <p class="text-purple-700">1. Seguro de Vida ampliado, 2. Seguro Residencial, 3. Seguro Auto, 4. Demais seguros</p>
+                            </div>
+                        </div>
+                    `,
+          },
+          planejamento: {
+            title: "Planejamento de Seguros",
+            content: `
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4">Como Planejar sua Proteção</h3>
+                        <div class="prose max-w-none text-gray-700 space-y-4">
+                            <h4 class="text-lg font-semibold">Passo 1: Avalie seus riscos</h4>
+                            <p>Identifique quais são seus principais riscos baseado em seu estilo de vida:</p>
+                            <ul class="list-disc list-inside space-y-1">
+                                <li>Usa muito o celular? → Seguro Celular</li>
+                                <li>Tem pet? → Seguro Pet</li>
+                                <li>Viaja frequentemente? → Seguro Viagem</li>
+                                <li>Tem dependentes? → Seguro de Vida</li>
+                                <li>Tem carro? → Seguro Auto</li>
+                            </ul>
+                            
+                            <h4 class="text-lg font-semibold">Passo 2: Defina seu orçamento</h4>
+                            <p>Uma regra prática é destinar entre 3% a 8% da renda bruta para seguros:</p>
+                            <div class="bg-gray-50 p-4 rounded-lg">
+                                <p><strong>Renda R$ 3.000:</strong> R$ 90 - R$ 240/mês para seguros</p>
+                                <p><strong>Renda R$ 5.000:</strong> R$ 150 - R$ 400/mês para seguros</p>
+                                <p><strong>Renda R$ 8.000:</strong> R$ 240 - R$ 640/mês para seguros</p>
+                            </div>
+                            
+                            <h4 class="text-lg font-semibold">Passo 3: Priorize por impacto</h4>
+                            <p>Comece pelos riscos que teriam maior impacto financeiro na sua vida:</p>
+                            <ol class="list-decimal list-inside space-y-1">
+                                <li>Riscos catastróficos (morte, invalidez total)</li>
+                                <li>Riscos de alta frequência (celular, pet)</li>
+                                <li>Riscos de conveniência (viagem, equipamentos)</li>
+                            </ol>
+                            
+                            <h4 class="text-lg font-semibold">Passo 4: Revise periodicamente</h4>
+                            <p>Sua proteção deve evoluir com sua vida. Revise seus seguros quando:</p>
+                            <ul class="list-disc list-inside space-y-1">
+                                <li>Mudar de emprego ou renda</li>
+                                <li>Casar ou ter filhos</li>
+                                <li>Comprar bens de alto valor</li>
+                                <li>Mudar de cidade</li>
+                            </ul>
+                        </div>
+                    `,
+          },
+          avancado: {
+            title: "Conceitos Avançados",
+            content: `
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4">Estratégias Avançadas de Proteção</h3>
+                        <div class="prose max-w-none text-gray-700 space-y-4">
+                            <h4 class="text-lg font-semibold">Análise de Custo-Benefício</h4>
+                            <p>Para decidir se vale a pena ter um seguro, use a fórmula:</p>
+                            <div class="bg-blue-50 p-4 rounded-lg">
+                                <p><strong>Valor Esperado = Probabilidade × Impacto Financeiro</strong></p>
+                                <p>Se o valor esperado for maior que o prêmio anual, o seguro vale a pena.</p>
+                            </div>
+                            
+                            <h4 class="text-lg font-semibold">Otimização de Franquias</h4>
+                            <p>Franquias mais altas reduzem o prêmio, mas considere:</p>
+                            <ul class="list-disc list-inside space-y-1">
+                                <li>Sua capacidade de pagar a franquia em emergências</li>
+                                <li>Frequência esperada de sinistros</li>
+                                <li>Economia no prêmio vs. risco adicional</li>
+                            </ul>
+                            
+                            <h4 class="text-lg font-semibold">Seguros Complementares vs. Substitutos</h4>
+                            <p>Entenda quando seguros se complementam ou se substituem:</p>
+                            <div class="bg-gray-50 p-4 rounded-lg space-y-2">
+                                <p><strong>Complementares:</strong> Seguro de Vida + Seguro Saúde</p>
+                                <p><strong>Substitutos:</strong> Seguro do banco vs. Seguro próprio</p>
+                            </div>
+                            
+                            <h4 class="text-lg font-semibold">Estratégia de Portfólio de Seguros</h4>
+                            <p>Monte seu "portfólio" de seguros considerando:</p>
+                            <ol class="list-decimal list-inside space-y-2">
+                                <li><strong>Correlação de riscos:</strong> Evite concentrar em riscos similares</li>
+                                <li><strong>Diversificação de seguradoras:</strong> Não coloque todos os ovos na mesma cesta</li>
+                                <li><strong>Revisão de cobertura:</strong> Evite sub ou super-proteção</li>
+                                <li><strong>Timing de contratação:</strong> Aproveite momentos de menor risco para contratar</li>
+                            </ol>
+                            
+                            <h4 class="text-lg font-semibold">Uso de Tecnologia e Dados</h4>
+                            <p>Maximize benefícios usando tecnologia:</p>
+                            <ul class="list-disc list-inside space-y-1">
+                                <li>Apps de seguradoras para desconto por bom comportamento</li>
+                                <li>Telemática para seguro auto baseado em direção</li>
+                                <li>Wearables para seguro de vida com desconto por exercícios</li>
+                                <li>Comparadores como a Kliq para otimizar preços</li>
+                            </ul>
+                        </div>
+                    `,
+          },
+        }
+
+        const content = contents[type]
+        document.getElementById("education-text").innerHTML = content.content
+        document.getElementById("education-content").style.display = "block"
+        document
+          .getElementById("education-content")
+          .scrollIntoView({ behavior: "smooth" })
+      }
+
+      function closeEducationContent() {
+        document.getElementById("education-content").style.display = "none"
+      }
+
+      function toggleFAQ(faqId) {
+        const content = document.getElementById(faqId + "-content")
+        const icon = document.getElementById(faqId + "-icon")
+
+        if (content.classList.contains("hidden")) {
+          content.classList.remove("hidden")
+          icon.classList.remove("fa-chevron-down")
+          icon.classList.add("fa-chevron-up")
+        } else {
+          content.classList.add("hidden")
+          icon.classList.remove("fa-chevron-up")
+          icon.classList.add("fa-chevron-down")
+        }
+      }
+
+      function calculateNeeds() {
+        const income = document.getElementById("calc-income").value
+        const years = document.getElementById("calc-years").value
+
+        if (!income) {
+          showNotification("Por favor, insira sua renda anual", "warning")
+          return
+        }
+
+        const recommendedCoverage = income * years * 1.2 // 20% buffer
+        const resultDiv = document.getElementById("calculation-result")
+        const resultText = document.getElementById("result-text")
+
+        resultText.innerHTML = `
+                <div class="space-y-2">
+                    <div class="text-lg font-bold">Cobertura Recomendada: R$ ${recommendedCoverage.toLocaleString(
+                      "pt-BR"
+                    )}</div>
+                    <div class="text-sm">Baseado em ${years} anos de proteção para renda de R$ ${parseInt(
+          income
+        ).toLocaleString("pt-BR")}/ano</div>
+                    <div class="text-sm text-blue-600">Prêmio estimado: R$ ${Math.floor(
+                      recommendedCoverage * 0.003
+                    ).toLocaleString("pt-BR")}/ano</div>
+                </div>
+            `
+
+        resultDiv.classList.remove("hidden")
+        showNotification("Cálculo realizado com sucesso!", "success")
+      }
+
+      function calculateSavings() {
+        const type = document.getElementById("econ-type").value
+        const current = document.getElementById("econ-current").value
+
+        if (!current) {
+          showNotification("Por favor, insira o valor atual", "warning")
+          return
+        }
+
+        const savings = Math.floor(Math.random() * 25) + 15 // 15-40% savings
+        const newPrice = current * (1 - savings / 100)
+        const monthlySavings = current - newPrice
+        const annualSavings = monthlySavings * 12
+
+        const resultDiv = document.getElementById("savings-result")
+        const resultText = document.getElementById("savings-text")
+
+        resultText.innerHTML = `
+                <div class="space-y-2">
+                    <div class="text-lg font-bold">Economia de ${savings}%!</div>
+                    <div class="text-sm">De R$ ${current}/mês para R$ ${newPrice.toFixed(
+          2
+        )}/mês</div>
+                    <div class="text-sm text-green-600">Você economizaria R$ ${monthlySavings.toFixed(
+                      2
+                    )}/mês ou R$ ${annualSavings.toFixed(2)}/ano</div>
+                </div>
+            `
+
+        resultDiv.classList.remove("hidden")
+        showNotification(`Economia calculada: ${savings}%!`, "success")
+      }
+
+      // Demo functions
+      function startDemo() {
+        document.getElementById("demo-simulator").style.display = "block"
+        document
+          .getElementById("demo-simulator")
+          .scrollIntoView({ behavior: "smooth" })
+        showNotification("Demo iniciado - Simule nossa IA em ação!", "success")
+      }
+
+      function processWithAI() {
+        if (demoRunning) return
+
+        demoRunning = true
+        const button = event.target
+        const buttonText = document.getElementById("ai-btn-text")
+
+        // Update button
+        buttonText.innerHTML =
+          '<span class="loading-dots">Processando com IA</span>'
+        button.disabled = true
+
+        // Simulate AI processing
+        simulateAIProcessing()
+      }
+
+      function simulateAIProcessing() {
+        const steps = [
+          {
+            progress: 15,
+            text: "Analisando perfil de compatibilidade...",
+            delay: 800,
+          },
+          { progress: 35, text: "Conectando com seguradoras...", delay: 1200 },
+          { progress: 60, text: "Processando cotações...", delay: 1000 },
+          { progress: 85, text: "Otimizando preços com IA...", delay: 900 },
+          { progress: 100, text: "Análise concluída!", delay: 500 },
+        ]
+
+        let currentStep = 0
+
+        function processStep() {
+          if (currentStep < steps.length) {
+            const step = steps[currentStep]
+            updateProgress(step.progress, step.text)
+            currentStep++
+            setTimeout(processStep, step.delay)
+          } else {
+            showAIAnalysis()
+            showResults()
+            showDataSharingSection()
+            resetButton()
+          }
+        }
+
+        processStep()
+      }
+
+      function updateProgress(percent, text) {
+        document.getElementById("progress-bar").style.width = percent + "%"
+        document.getElementById("progress-text").textContent = text
+      }
+
+      function showAIAnalysis() {
+        const profile = getFullUserProfile()
+        const insights = generatePersonalizedInsights(profile)
+        const recommendations = getLifeStageRecommendations(profile)
+
+        const analysisHTML = `
+                <div class="space-y-4">
+                    <div class="border-l-4 border-purple-500 bg-purple-50 p-4">
+                        <h5 class="font-bold text-purple-800 mb-2">Análise de Perfil</h5>
+                        <p class="text-purple-700">${
+                          insights.profileAnalysis
+                        }</p>
+                    </div>
+                    <div class="border-l-4 border-green-500 bg-green-50 p-4">
+                        <h5 class="font-bold text-green-800 mb-2">Jornada de Vida Identificada</h5>
+                        <p class="text-green-700">${insights.lifeJourney}</p>
+                    </div>
+                    <div class="border-l-4 border-blue-500 bg-blue-50 p-4">
+                        <h5 class="font-bold text-blue-800 mb-2">Recomendações Imediatas</h5>
+                        <div class="text-blue-700">
+                            <div class="font-medium mb-2">Seguros Prioritários para seu momento:</div>
+                            <ul class="list-disc list-inside space-y-1">
+                                ${recommendations.immediate
+                                  .map((rec) => `<li>${rec}</li>`)
+                                  .join("")}
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="border-l-4 border-orange-500 bg-orange-50 p-4">
+                        <h5 class="font-bold text-orange-800 mb-2">Próximos Passos (Futuro)</h5>
+                        <div class="text-orange-700">
+                            <div class="font-medium mb-2">Sugerimos acompanhar você e oferecer:</div>
+                            <ul class="list-disc list-inside space-y-1">
+                                ${recommendations.future
+                                  .map((rec) => `<li>${rec}</li>`)
+                                  .join("")}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            `
+
+        document.getElementById("ai-insights").innerHTML = analysisHTML
+        document.getElementById("ai-analysis").style.display = "block"
+      }
+
+      function showDataSharingSection() {
+        document.getElementById("data-sharing-section").style.display = "block"
+      }
+
+      function acceptDataSharing() {
+        const googleConsent = document.getElementById("consent-google").checked
+        const marketingConsent =
+          document.getElementById("consent-marketing").checked
+
+        let message = "Preferências salvas! "
+        if (googleConsent) {
+          message += "Acompanhamento inteligente ativado."
+        } else {
+          message += "Apenas dados básicos serão utilizados."
+        }
+
+        showNotification(message, "success")
+        document.getElementById("data-sharing-section").style.display = "none"
+      }
+
+      function skipDataSharing() {
+        showNotification(
+          "Dados de integração não compartilhados. Você pode alterar isso a qualquer momento.",
+          "info"
+        )
+        document.getElementById("data-sharing-section").style.display = "none"
+      }
+
+      function getFullUserProfile() {
+        return {
+          name: document.getElementById("name").value,
+          age: parseInt(document.getElementById("age").value),
+          profession: document.getElementById("profession").value,
+          income: parseInt(document.getElementById("income").value),
+          lifeSituation: document.getElementById("life-situation").value,
+          hasPet: document.getElementById("has-pet").value,
+          travelFrequency: document.getElementById("travel-frequency").value,
+          devices: document.getElementById("devices").value,
+        }
+      }
+
+      function generatePersonalizedInsights(profile) {
+        let profileAnalysis = ""
+        let lifeJourney = ""
+
+        // Análise baseada na idade e profissão
+        if (profile.age <= 22) {
+          if (profile.profession === "estudante") {
+            profileAnalysis = `${profile.name} está na fase universitária, provavelmente com orçamento limitado mas alta dependência de tecnologia. Prioridade em proteção de dispositivos e emergências.`
+            lifeJourney =
+              "Fase Universitária: Foco em proteção básica e baixo custo, preparação para vida adulta."
+          } else {
+            profileAnalysis = `${profile.name} jovem profissional iniciante, construindo independência financeira. Momento ideal para começar proteções fundamentais.`
+            lifeJourney =
+              "Início da Carreira: Estabelecendo base de proteção enquanto cresce profissionalmente."
+          }
+        } else if (profile.age <= 27) {
+          profileAnalysis = `${
+            profile.name
+          } está estabelecendo carreira, provavelmente com mais disposição para investir em proteção. ${
+            profile.income > 5000
+              ? "Renda permite seguros mais robustos."
+              : "Foco em custo-benefício."
+          }`
+          lifeJourney =
+            "Crescimento Profissional: Expandindo proteções conforme estabilidade aumenta."
+        } else if (profile.age <= 32) {
+          profileAnalysis = `${
+            profile.name
+          } em fase de consolidação, possível planejamento familiar. ${
+            profile.lifeSituation === "casado"
+              ? "Proteção familiar torna-se prioridade."
+              : "Preparação para próximos passos da vida."
+          }`
+          lifeJourney =
+            "Consolidação: Momento de pensar em proteções mais amplas e planejamento futuro."
+        } else {
+          profileAnalysis = `${profile.name} profissional estabelecido, provavelmente com responsabilidades maiores. Proteções mais sofisticadas fazem sentido.`
+          lifeJourney =
+            "Maturidade Profissional: Seguros como parte do planejamento financeiro abrangente."
+        }
+
+        return { profileAnalysis, lifeJourney }
+      }
+
+      function getLifeStageRecommendations(profile) {
+        const immediate = []
+        const future = []
+
+        // Seguro Celular - quase sempre relevante para jovens
+        if (profile.devices === "premium" || profile.devices === "multiplos") {
+          immediate.push(
+            "Seguro Celular - Alto valor dos dispositivos identificado"
+          )
+        } else if (profile.devices === "smartphone") {
+          immediate.push("Seguro Celular - Proteção básica para smartphone")
+        }
+
+        // Seguro Pet
+        if (profile.hasPet !== "nao") {
+          immediate.push(
+            `Seguro Pet - ${
+              profile.hasPet === "ambos"
+                ? "Múltiplos pets identificados"
+                : "Pet identificado"
+            }`
+          )
+        }
+
+        // Seguro Viagem
+        if (
+          profile.travelFrequency === "mensal" ||
+          profile.travelFrequency === "trimestral"
+        ) {
+          immediate.push("Seguro Viagem - Frequência alta de viagens")
+        } else if (profile.travelFrequency === "anual") {
+          immediate.push("Seguro Viagem - Para viagens anuais")
+        }
+
+        // Vida jovem
+        if (profile.age >= 25 && profile.income > 3000) {
+          immediate.push("Seguro de Vida Jovem - Cobertura básica e acessível")
+        }
+
+        // Futuras recomendações baseadas no perfil
+        if (profile.age <= 27) {
+          future.push("Seguro Auto (quando adquirir veículo)")
+          future.push("Seguro Residencial (ao sair de casa dos pais)")
+          if (profile.lifeSituation === "relacionamento") {
+            future.push("Seguro de Vida familiar (ao casar)")
+          }
+        } else {
+          future.push("Seguro Residencial (propriedade própria)")
+          future.push("Previdência Privada (planejamento aposentadoria)")
+          if (profile.lifeSituation === "casado") {
+            future.push("Seguro de Vida ampliado (proteção familiar)")
+          }
+        }
+
+        // Se não tem pet ainda mas tem condições
+        if (profile.hasPet === "nao" && profile.income > 4000) {
+          future.push("Seguro Pet (se adquirir animal de estimação)")
+        }
+
+        // Se viaja pouco mas tem potencial
+        if (profile.travelFrequency === "nunca" && profile.income > 6000) {
+          future.push("Seguro Viagem (conforme aumentar frequência)")
+        }
+
+        return { immediate, future }
+      }
+
+      function showResults() {
+        const profile = getFullUserProfile()
+        const recommendations = getLifeStageRecommendations(profile)
+        const quotes = generateYouthQuotes(profile, recommendations.immediate)
+
+        const container = document.getElementById("quotes-container")
+        container.innerHTML = quotes
+          .map(
+            (quote) => `
+                <div class="bg-white border-2 border-gray-200 hover:border-${
+                  quote.color
+                }-500 p-6 rounded-lg transition">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="flex items-center">
+                            <div class="bg-${
+                              quote.color
+                            }-100 p-3 rounded-lg mr-4">
+                                <i class="fas fa-${quote.icon} text-${
+              quote.color
+            }-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-bold">${
+                                  quote.product
+                                }</h4>
+                                <p class="text-gray-600">${quote.company}</p>
+                                <div class="flex items-center mt-1">
+                                    <i class="fas fa-shield-check text-green-500 text-sm mr-1"></i>
+                                    <span class="text-xs text-green-600">Jovem-Friendly</span>
+                                </div>
+                                <div class="text-xs text-purple-600 font-medium mt-1">${
+                                  quote.reason
+                                }</div>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-2xl font-bold text-${
+                              quote.color
+                            }-600">R$ ${quote.price}</div>
+                            <div class="text-sm text-gray-600">${
+                              quote.period
+                            }</div>
+                            <div class="bg-green-100 text-green-800 px-2 py-1 rounded-full text-xs mt-1">
+                                ${quote.match}% match
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex justify-between text-sm text-gray-600 mb-4">
+                        <span>${quote.coverage}</span>
+                        <span class="text-green-600 font-medium">${
+                          quote.benefit
+                        }</span>
+                    </div>
+                    <button onclick="selectQuote('${
+                      quote.id
+                    }')" class="w-full bg-${
+              quote.color
+            }-600 text-white py-2 rounded-lg hover:bg-${
+              quote.color
+            }-700 transition">
+                        Contratar por R$ ${quote.price}${
+              quote.period === "/mês" ? "/mês" : ""
+            }
+                    </button>
+                </div>
+            `
+          )
+          .join("")
+
+        document.getElementById("demo-results").style.display = "block"
+        showNotification(
+          `${quotes.length} seguros personalizados para seu perfil jovem!`,
+          "success"
+        )
+      }
+
+      function generateYouthQuotes(profile, recommendations) {
+        const quotes = []
+
+        // Seguro Celular
+        if (recommendations.some((r) => r.includes("Seguro Celular"))) {
+          const deviceValue =
+            profile.devices === "premium"
+              ? 3500
+              : profile.devices === "multiplos"
+              ? 5000
+              : 1500
+          quotes.push({
+            id: "celular-porto",
+            product: "Seguro Celular",
+            company: "Porto Seguros",
+            price: Math.floor(deviceValue * 0.05),
+            period: "/ano",
+            coverage: `Cobertura até R$ ${deviceValue.toLocaleString()}`,
+            benefit: "Sem franquia",
+            match: 96,
+            color: "blue",
+            icon: "mobile-alt",
+            reason: "Recomendado pela IA baseado em seus dispositivos",
+          })
+        }
+
+        // Seguro Pet
+        if (recommendations.some((r) => r.includes("Seguro Pet"))) {
+          const petType =
+            profile.hasPet === "cachorro"
+              ? "Cachorro"
+              : profile.hasPet === "gato"
+              ? "Gato"
+              : "Pet"
+          const basePrice = profile.hasPet === "ambos" ? 89 : 55
+          quotes.push({
+            id: "pet-youse",
+            product: `Seguro ${petType}`,
+            company: "Youse Pet",
+            price: basePrice,
+            period: "/mês",
+            coverage: "Consultas, exames, cirurgias",
+            benefit: "Rede credenciada",
+            match: 94,
+            color: "purple",
+            icon: "paw",
+            reason: "Pet identificado no seu perfil",
+          })
+        }
+
+        // Seguro Viagem
+        if (recommendations.some((r) => r.includes("Seguro Viagem"))) {
+          const frequency = profile.travelFrequency
+          const price =
+            frequency === "mensal" ? 45 : frequency === "trimestral" ? 25 : 15
+          quotes.push({
+            id: "viagem-bradesco",
+            product: "Seguro Viagem",
+            company: "Bradesco Seguros",
+            price: price,
+            period: "/viagem",
+            coverage: "Nacional e Internacional",
+            benefit: "COVID incluído",
+            match: 91,
+            color: "green",
+            icon: "plane",
+            reason: "Baseado na sua frequência de viagens",
+          })
+        }
+
+        // Seguro de Vida Jovem
+        if (recommendations.some((r) => r.includes("Seguro de Vida"))) {
+          const ageMultiplier =
+            profile.age <= 25 ? 0.8 : profile.age <= 30 ? 1.0 : 1.2
+          quotes.push({
+            id: "vida-sulamerica",
+            product: "Vida Jovem",
+            company: "SulAmérica",
+            price: Math.floor(35 * ageMultiplier),
+            period: "/mês",
+            coverage: "Morte e invalidez permanente",
+            benefit: "Sem exames médicos",
+            match: 89,
+            color: "red",
+            icon: "heart",
+            reason: "Ideal para início da proteção familiar",
+          })
+        }
+
+        // Sempre oferecer um adicional baseado no perfil
+        if (
+          profile.profession === "freelancer" &&
+          !quotes.some((q) => q.product.includes("Equipamento"))
+        ) {
+          quotes.push({
+            id: "equipamento-hdi",
+            product: "Seguro Equipamentos",
+            company: "HDI Seguros",
+            price: 78,
+            period: "/mês",
+            coverage: "Notebook, câmera, equipamentos",
+            benefit: "Cobertura home office",
+            match: 87,
+            color: "indigo",
+            icon: "laptop",
+            reason: "Identificado perfil freelancer",
+          })
+        }
+
+        return quotes
+      }
+
+      function resetButton() {
+        const button = document.querySelector(
+          'button[onclick="processWithAI()"]'
+        )
+        const buttonText = document.getElementById("ai-btn-text")
+
+        button.disabled = false
+        buttonText.textContent = "Nova Simulação"
+        demoRunning = false
+      }
+
+      function selectQuote(quoteId) {
+        showNotification(
+          "Cotação selecionada! Em produção, redirecionaria para contratação.",
+          "success"
+        )
+      }
+
+      // Charts initialization
+      function initCharts() {
+        // Conversion Chart
+        const conversionCtx = document.getElementById("conversionChart")
+        if (conversionCtx) {
+          new Chart(conversionCtx, {
+            type: "line",
+            data: {
+              labels: ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun"],
+              datasets: [
+                {
+                  label: "Kliq (IA)",
+                  data: [28, 32, 35, 38, 42, 45],
+                  borderColor: "#3B82F6",
+                  backgroundColor: "rgba(59, 130, 246, 0.1)",
+                  tension: 0.4,
+                  fill: true,
+                },
+                {
+                  label: "Mercado Tradicional",
+                  data: [8, 9, 10, 11, 12, 13],
+                  borderColor: "#EF4444",
+                  backgroundColor: "rgba(239, 68, 68, 0.1)",
+                  tension: 0.4,
+                  fill: true,
+                },
+              ],
+            },
+            options: {
+              responsive: true,
+              scales: {
+                y: {
+                  beginAtZero: true,
+                  max: 50,
+                  ticks: {
+                    callback: function (value) {
+                      return value + "%"
+                    },
+                  },
+                },
+              },
+              plugins: {
+                legend: {
+                  position: "top",
+                },
+                title: {
+                  display: true,
+                  text: "Taxa de Conversão (%)",
+                },
+              },
+            },
+          })
+        }
+
+        // AI Performance Chart
+        const aiCtx = document.getElementById("aiChart")
+        if (aiCtx) {
+          new Chart(aiCtx, {
+            type: "bar",
+            data: {
+              labels: ["Auto", "Vida", "Residencial", "Pet"],
+              datasets: [
+                {
+                  label: "Precisão IA (%)",
+                  data: [96.2, 94.7, 91.8, 89.3],
+                  backgroundColor: ["#3B82F6", "#EF4444", "#10B981", "#8B5CF6"],
+                },
+              ],
+            },
+            options: {
+              responsive: true,
+              scales: {
+                y: {
+                  beginAtZero: true,
+                  max: 100,
+                  ticks: {
+                    callback: function (value) {
+                      return value + "%"
+                    },
+                  },
+                },
+              },
+              plugins: {
+                legend: {
+                  display: false,
+                },
+              },
+            },
+          })
+        }
+      }
+
+      // Notification system
+      function showNotification(message, type = "info") {
+        const colors = {
+          success: "bg-green-500 text-white",
+          error: "bg-red-500 text-white",
+          info: "bg-blue-500 text-white",
+          warning: "bg-yellow-500 text-white",
+        }
+
+        const icons = {
+          success: "fa-check",
+          error: "fa-times",
+          info: "fa-info",
+          warning: "fa-exclamation",
+        }
+
+        const notification = document.createElement("div")
+        notification.className = `p-4 rounded-lg shadow-lg transform translate-x-full transition-transform duration-300 ${colors[type]}`
+        notification.innerHTML = `
+                <div class="flex items-center">
+                    <i class="fas ${icons[type]} mr-2"></i>
+                    ${message}
+                </div>
+            `
+
+        const container = document.getElementById("notifications")
+        container.appendChild(notification)
+
+        setTimeout(() => {
+          notification.style.transform = "translateX(0)"
+        }, 100)
+
+        setTimeout(() => {
+          notification.style.transform = "translateX(100%)"
+          setTimeout(() => {
+            if (container.contains(notification)) {
+              container.removeChild(notification)
+            }
+          }, 300)
+        }, 4000)
+      }
+
+      // Initialize on page load
+      document.addEventListener("DOMContentLoaded", function () {
+        console.log("🚀 Kliq Seguros Demo - Sistema carregado!")
+
+        // Show welcome notification
+        setTimeout(() => {
+          showNotification(
+            'Demo da Kliq Seguros carregado - Clique em "Iniciar Demo" para ver a IA em ação!',
+            "info"
+          )
+        }, 1000)
+      })
+
+      // Keyboard shortcuts para apresentação
+      document.addEventListener("keydown", function (e) {
+        if (e.ctrlKey && e.key === "1") {
+          showSection("consumer")
+        } else if (e.ctrlKey && e.key === "2") {
+          showSection("business")
+        } else if (e.ctrlKey && e.key === "3") {
+          showSection("analytics")
+        } else if (e.ctrlKey && e.key === "e") {
+          showEducationSection()
+        } else if (e.ctrlKey && e.key === "d") {
+          startDemo()
+        }
+      })
+
+      console.log("💡 Atalhos do teclado:")
+      console.log("Ctrl+1: Seção Consumidor")
+      console.log("Ctrl+2: Seção Empresas")
+      console.log("Ctrl+3: Seção Analytics")
+      console.log("Ctrl+E: Seção Educação")
+      console.log("Ctrl+D: Iniciar Demo")
+    </script>
+  </body>
+</html>
